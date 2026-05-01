@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMI Dashboard - PT. GAYUH MEDIA INFORMATIKA</title>
+  <meta name="description" content="Sistem Manajemen Billing Internet PT. Gayuh Media Informatika">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-container">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon"><i class="fa-solid fa-wifi"></i></div>
+      <div class="logo-text">
+        <h2>GMI</h2>
+        <p>BILLING SYSTEM</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li class="nav-section-label">MAIN MENU</li>
+
+        <li class="nav-item active" id="nav-beranda">
+          <a href="#" class="nav-link" onclick="showPage('beranda',this)">
+            <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+            <span class="nav-label">Beranda</span>
+          </a>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-layanan">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-server"></i></span>
+            <span class="nav-label">Layanan</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('layanan','paket')"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Paket</span></a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('layanan','kategori')"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Kategori</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-pelanggan">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+            <span class="nav-label">Pelanggan</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','tambah')">
+              <span class="nav-icon"><i class="fa-solid fa-user-plus"></i></span>
+              <span class="nav-label">Tambah</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','aktif')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-check" style="color:#0ead69"></i></span>
+              <span class="nav-label">Aktif</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','non-aktif')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-xmark" style="color:#ef233c"></i></span>
+              <span class="nav-label">Non-Aktif</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','menunggu')">
+              <span class="nav-icon"><i class="fa-solid fa-clock" style="color:#f77f00"></i></span>
+              <span class="nav-label">Menunggu</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','free')">
+              <span class="nav-icon"><i class="fa-solid fa-gift" style="color:#4cc9f0"></i></span>
+              <span class="nav-label">Free</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','isolir')">
+              <span class="nav-icon"><i class="fa-solid fa-ban" style="color:#ef233c"></i></span>
+              <span class="nav-label">Isolir</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','semua')">
+              <span class="nav-icon"><i class="fa-solid fa-list" style="color:#4361ee"></i></span>
+              <span class="nav-label">Semua</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','whatsapp')">
+              <span class="nav-icon"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i></span>
+              <span class="nav-label">Kirim Whatsapp</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pelanggan','maps')">
+              <span class="nav-icon"><i class="fa-solid fa-map-location-dot" style="color:#0096c7"></i></span>
+              <span class="nav-label">Maps</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-coverage">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+            <span class="nav-label">Coverage</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Area Coverage</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-section-label">KEUANGAN</li>
+
+        <li class="nav-item has-sub" id="nav-tagihan">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+            <span class="nav-label">Tagihan</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','belum-bayar')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-exclamation" style="color:#ef233c"></i></span>
+              <span class="nav-label">Belum Bayar</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','sudah-bayar')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-check" style="color:#0ead69"></i></span>
+              <span class="nav-label">Sudah Bayar</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','jatuh-tempo')">
+              <span class="nav-icon"><i class="fa-solid fa-calendar-xmark" style="color:#f77f00"></i></span>
+              <span class="nav-label">Jatuh Tempo</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','semua')">
+              <span class="nav-icon"><i class="fa-solid fa-list" style="color:#4361ee"></i></span>
+              <span class="nav-label">Semua</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','bulan-ini')">
+              <span class="nav-icon"><i class="fa-solid fa-calendar-days" style="color:#7209b7"></i></span>
+              <span class="nav-label">Tagihan Bulan Ini</span>
+              <span class="nav-badge" style="background:linear-gradient(135deg,#f77f00,#ef233c);">Draft</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','tunggakan')">
+              <span class="nav-icon"><i class="fa-solid fa-triangle-exclamation" style="color:#ef233c"></i></span>
+              <span class="nav-label">Tunggakan</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','konfirmasi')">
+              <span class="nav-icon"><i class="fa-solid fa-check-double" style="color:#0ead69"></i></span>
+              <span class="nav-label">Konfirmasi Pembayaran</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','riwayat')">
+              <span class="nav-icon"><i class="fa-solid fa-clock-rotate-left" style="color:#4cc9f0"></i></span>
+              <span class="nav-label">Riwayat Tagihan</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('tagihan','hapus')">
+              <span class="nav-icon"><i class="fa-solid fa-trash" style="color:#ef233c"></i></span>
+              <span class="nav-label">Hapus Tagihan</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-keuangan">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-sack-dollar"></i></span>
+            <span class="nav-label">Keuangan</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('keuangan','pemasukan')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-arrow-down" style="color:#0ead69"></i></span>
+              <span class="nav-label">Pemasukan</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('keuangan','pengeluaran')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-arrow-up" style="color:#ef233c"></i></span>
+              <span class="nav-label">Pengeluaran</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('keuangan','laporan')">
+              <span class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:#4361ee"></i></span>
+              <span class="nav-label">Laporan Keuangan</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-section-label">SISTEM</li>
+
+        <li class="nav-item has-sub" id="nav-bantuan">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-circle-info"></i></span>
+            <span class="nav-label">Bantuan</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Tiket Support</span></a></li>
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">FAQ</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-master">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-cube"></i></span>
+            <span class="nav-label">Master</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('master','odc')">
+              <span class="nav-icon"><i class="fa-solid fa-tower-broadcast" style="color:#4cc9f0"></i></span>
+              <span class="nav-label">ODC</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('master','odp')">
+              <span class="nav-icon"><i class="fa-solid fa-map-pin" style="color:#7209b7"></i></span>
+              <span class="nav-label">ODP</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-router">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-network-wired"></i></span>
+            <span class="nav-label">Router</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('router','routers')">
+              <span class="nav-icon"><i class="fa-solid fa-server" style="color:#4361ee"></i></span>
+              <span class="nav-label">Routers</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('router','customer')">
+              <span class="nav-icon"><i class="fa-solid fa-user-gear" style="color:#0ead69"></i></span>
+              <span class="nav-label">Customer</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('router','pemakaian')">
+              <span class="nav-icon"><i class="fa-solid fa-chart-line" style="color:#f77f00"></i></span>
+              <span class="nav-label">Pemakaian Internet</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('router','shedule')">
+              <span class="nav-icon"><i class="fa-solid fa-calendar-check" style="color:#7209b7"></i></span>
+              <span class="nav-label">Shedule</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('router','monitoring')">
+              <span class="nav-icon"><i class="fa-solid fa-display" style="color:#4cc9f0"></i></span>
+              <span class="nav-label">Monitoring</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-pengguna">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-user-tie"></i></span>
+            <span class="nav-label">Pengguna</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Akun Pengguna</span></a></li>
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Tambah Pengguna</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-section-label">ADVANCED</li>
+
+        <li class="nav-item has-sub" id="nav-integrasi">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-plug-circle-bolt"></i></span>
+            <span class="nav-label">Integrasi</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">API Keys</span></a></li>
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Webhook</span></a></li>
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Payment Gateway</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-pengaturan">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+            <span class="nav-label">Pengaturan</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','perusahaan')">
+              <span class="nav-icon"><i class="fa-solid fa-building" style="color:#4361ee"></i></span>
+              <span class="nav-label">Perusahaan</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','tentang')">
+              <span class="nav-icon"><i class="fa-solid fa-circle-info" style="color:#4cc9f0"></i></span>
+              <span class="nav-label">Tentang Perusahaan</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','rekening')">
+              <span class="nav-icon"><i class="fa-solid fa-building-columns" style="color:#0ead69"></i></span>
+              <span class="nav-label">Rekening Bank</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','syarat')">
+              <span class="nav-icon"><i class="fa-solid fa-file-contract" style="color:#f77f00"></i></span>
+              <span class="nav-label">Syarat dan Ketentuan</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','privasi')">
+              <span class="nav-icon"><i class="fa-solid fa-shield-halved" style="color:#7209b7"></i></span>
+              <span class="nav-label">Kebijakan Privasi</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','logs')">
+              <span class="nav-icon"><i class="fa-solid fa-scroll" style="color:#ef233c"></i></span>
+              <span class="nav-label">Logs</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','backup')">
+              <span class="nav-icon"><i class="fa-solid fa-database" style="color:#4cc9f0"></i></span>
+              <span class="nav-label">Backup</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('pengaturan','lainnya')">
+              <span class="nav-icon"><i class="fa-solid fa-ellipsis" style="color:var(--text-muted)"></i></span>
+              <span class="nav-label">Lainnya</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-role">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="nav-label">Role Management</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Daftar Role</span></a></li>
+            <li><a href="#" class="nav-link sub-link"><span class="nav-icon"><i class="fa-solid fa-circle-dot"></i></span><span class="nav-label">Permission</span></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub" id="nav-website">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-globe"></i></span>
+            <span class="nav-label">Website</span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('website','slideshow')">
+              <span class="nav-icon"><i class="fa-solid fa-images" style="color:#4361ee"></i></span>
+              <span class="nav-label">Slide Show</span>
+            </a></li>
+            <li><a href="#" class="nav-link sub-link" onclick="showPage('website','produk')">
+              <span class="nav-icon"><i class="fa-solid fa-boxes-stacked" style="color:#7209b7"></i></span>
+              <span class="nav-label">Produk / Jasa</span>
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item" id="nav-changelog">
+          <a href="#" class="nav-link" onclick="toggleSub(this)">
+            <span class="nav-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+            <span class="nav-label">Changelog</span>
+            <span class="nav-badge">v2.5</span>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sys-status">
+        <div class="sys-status-row">
+          <span>FPS</span><span class="status-val ok" id="fps-val">60</span>
+        </div>
+        <div class="sys-status-row">
+          <span>FRAME TIME</span><span class="status-val ok" id="ft-val">16ms</span>
+        </div>
+        <div class="sys-status-row">
+          <span>Router</span><span class="status-val" id="router-val">N/A</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapse Toggle Button -->
+    <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleSidebar()" title="Collapse Sidebar">
+      <i class="fa-solid fa-chevron-left" id="collapseIcon"></i>
+    </button>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" id="toggleSidebar" onclick="toggleSidebar()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h1 class="company-name">PT. GAYUH MEDIA INFORMATIKA</h1>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="topbar-icon-btn" title="Notifikasi">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge-dot">0</span>
+        </button>
+        <button class="topbar-icon-btn" title="Kontak">
+          <i class="fa-solid fa-users-viewfinder"></i>
+          <span class="badge-dot">0</span>
+        </button>
+        <div class="user-profile">
+          <div class="user-info">
+            <span class="user-name">dini</span>
+            <span class="user-role">Admin</span>
+          </div>
+          <div class="avatar">
+            <img src="https://ui-avatars.com/api/?name=Dini&background=4361ee&color=fff&bold=true" alt="Dini">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="dashboard" id="page-beranda">
+
+      <!-- Welcome Alert -->
+      <div class="alert alert-success animate d1" id="welcomeAlert">
+        <div class="alert-content">
+          <div class="alert-icon-wrap"><i class="fa-solid fa-circle-check"></i></div>
+          <span>Selamat datang kembali <strong>dini</strong> — <span id="currentDateTime"></span></span>
+        </div>
+        <button class="alert-close" onclick="document.getElementById('welcomeAlert').style.display='none'">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar animate d2">
+        <div class="select-wrapper">
+          <select id="serviceFilter">
+            <option value="">Pilih No Layanan - Nama Pelanggan - Status</option>
+            <option value="1">LAY-001 - Budi Santoso - Aktif</option>
+            <option value="2">LAY-002 - Siti Rahayu - Aktif</option>
+            <option value="3">LAY-003 - Ahmad Fauzi - Isolir</option>
+            <option value="4">LAY-004 - Dewi Lestari - Non-Aktif</option>
+          </select>
+          <i class="fa-solid fa-chevron-down sel-icon"></i>
+        </div>
+        <button class="filter-btn" onclick="applyFilter()">
+          <i class="fa-solid fa-magnifying-glass"></i> Cari
+        </button>
+        <button class="filter-btn" style="background:var(--success)" onclick="resetFilter()">
+          <i class="fa-solid fa-rotate-left"></i> Reset
+        </button>
+      </div>
+
+      <!-- Stats Row 1 -->
+      <div class="stats-row">
+        <!-- DATA PELANGGAN -->
+        <div class="stat-card blue animate d3">
+          <div class="stat-card-header">
+            <span class="stat-card-title">DATA PELANGGAN</span>
+            <button class="reveal-btn" onclick="toggleReveal(this,'pelanggan-body')" title="Sembunyikan">
+              <i class="fa-regular fa-eye-slash"></i>
+            </button>
+          </div>
+          <div id="pelanggan-body">
+            <div class="stat-main"><span class="counter" data-target="1520">0</span></div>
+            <div class="stat-sub-label">Pelanggan Aktif</div>
+            <ul class="stat-list">
+              <li>Non-Aktif <span class="counter" data-target="34">0</span></li>
+              <li>Menunggu <span class="counter" data-target="12">0</span></li>
+              <li>Free <span class="counter" data-target="5">0</span></li>
+              <li>Jatuh Tempo <span class="counter" data-target="45">0</span></li>
+              <li class="danger">ISOLIR <span class="counter" data-target="128">0</span></li>
+            </ul>
+          </div>
+          <i class="fa-solid fa-wallet stat-bg-icon"></i>
+        </div>
+
+        <!-- PEMASUKAN BULAN INI -->
+        <div class="stat-card green animate d4">
+          <div class="stat-card-header">
+            <span class="stat-card-title">PEMASUKAN BULAN INI</span>
+            <button class="reveal-btn" onclick="toggleReveal(this,'pemasukan-body')" title="Sembunyikan">
+              <i class="fa-regular fa-eye-slash"></i>
+            </button>
+          </div>
+          <div id="pemasukan-body">
+            <div class="stat-main currency"><span class="counter" data-target="145800000" data-currency="true">0</span></div>
+            <ul class="stat-list">
+              <li>Bulan Kemarin <span class="counter" data-target="132500000" data-currency="true">0</span></li>
+              <li>Hari Ini <span class="counter" data-target="5200000" data-currency="true">0</span></li>
+              <li>Kemarin <span class="counter" data-target="4800000" data-currency="true">0</span></li>
+              <li>Selisih Pem. &amp; Peng. Bln Ini <span class="counter" data-target="98000000" data-currency="true">0</span></li>
+            </ul>
+          </div>
+          <i class="fa-solid fa-dollar-sign stat-bg-icon"></i>
+        </div>
+
+        <!-- PENGELUARAN BULAN INI -->
+        <div class="stat-card cyan animate d5">
+          <div class="stat-card-header">
+            <span class="stat-card-title">PENGELUARAN BULAN INI</span>
+            <button class="reveal-btn" onclick="toggleReveal(this,'pengeluaran-body')" title="Sembunyikan">
+              <i class="fa-regular fa-eye-slash"></i>
+            </button>
+          </div>
+          <div id="pengeluaran-body">
+            <div class="stat-main currency"><span class="counter" data-target="47800000" data-currency="true">0</span></div>
+            <ul class="stat-list">
+              <li>Bulan Kemarin <span class="counter" data-target="45200000" data-currency="true">0</span></li>
+              <li>Hari Ini <span class="counter" data-target="1200000" data-currency="true">0</span></li>
+              <li>Kemarin <span class="counter" data-target="800000" data-currency="true">0</span></li>
+            </ul>
+          </div>
+          <i class="fa-solid fa-clipboard-list stat-bg-icon"></i>
+        </div>
+
+        <!-- MENUNGGU PEMBAYARAN -->
+        <div class="stat-card yellow animate d6">
+          <div class="stat-card-header">
+            <span class="stat-card-title">MENUNGGU PEMBAYARAN</span>
+          </div>
+          <div class="stat-main"><span class="counter" data-target="145">0</span> Tagihan</div>
+          <div class="stat-amount-badge red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Rp <span class="counter" data-target="21500000" data-currency="true">0</span>
+          </div>
+          <div style="margin-top:12px;">
+            <canvas id="paymentDonut" height="90"></canvas>
+          </div>
+          <i class="fa-solid fa-comments-dollar stat-bg-icon"></i>
+        </div>
+      </div>
+
+      <!-- Stats Row 2 - Mini Cards -->
+      <div class="secondary-row">
+        <a href="#" class="mini-card gray animate d7">
+          <div class="mini-card-left">
+            <h4>COVERAGE AREA</h4>
+            <div class="val"><span class="counter" data-target="15">0</span></div>
+          </div>
+          <div class="mini-card-icon"><i class="fa-solid fa-map"></i></div>
+        </a>
+        <a href="#" class="mini-card red animate d8">
+          <div class="mini-card-left">
+            <h4>TIKET PENDING</h4>
+            <div class="val"><span class="counter" data-target="5">0</span></div>
+          </div>
+          <div class="mini-card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        </a>
+        <a href="#" class="mini-card orange animate d9">
+          <div class="mini-card-left">
+            <h4>TIKET PROCES</h4>
+            <div class="val"><span class="counter" data-target="12">0</span></div>
+          </div>
+          <div class="mini-card-icon"><i class="fa-solid fa-gears"></i></div>
+        </a>
+        <a href="#" class="mini-card green-s animate d9">
+          <div class="mini-card-left">
+            <h4>TIKET DONE</h4>
+            <div class="val"><span class="counter" data-target="143">0</span></div>
+          </div>
+          <div class="mini-card-icon"><i class="fa-solid fa-circle-check"></i></div>
+        </a>
+      </div>
+
+      <!-- Bottom Grid: Chart + Activity -->
+      <div class="bottom-grid">
+        <!-- Chart -->
+        <div class="chart-card">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-chart-line" style="color:var(--primary);margin-right:8px;"></i>Statistik Pemasukan Tahun Ini</h3>
+            <div class="card-top-actions">
+              <button class="btn-tab active" onclick="switchTab(this,'bulan')">Bulanan</button>
+              <button class="btn-tab" onclick="switchTab(this,'mingguan')">Mingguan</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap"><canvas id="yearlyChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Activity -->
+        <div class="activity-card">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-bolt" style="color:var(--warning);margin-right:8px;"></i>Recent Activity</h3>
+            <span class="badge aktif">Live</span>
+          </div>
+          <ul class="timeline">
+            <li class="timeline-item">
+              <div class="tl-icon success"><i class="fa-solid fa-check"></i></div>
+              <div class="tl-body">
+                <h4>Pembayaran INV-230491</h4>
+                <p>Budi Santoso membayar tagihan internet.</p>
+                <span class="tl-time"><i class="fa-regular fa-clock"></i> 10 menit lalu</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="tl-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="tl-body">
+                <h4>Router OLT-01 Down</h4>
+                <p>Koneksi ke OLT-01 Cipondoh terputus.</p>
+                <span class="tl-time"><i class="fa-regular fa-clock"></i> 45 menit lalu</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="tl-icon primary"><i class="fa-solid fa-user-plus"></i></div>
+              <div class="tl-body">
+                <h4>Pelanggan Baru Mendaftar</h4>
+                <p>Siti Rahayu — paket 50Mbps.</p>
+                <span class="tl-time"><i class="fa-regular fa-clock"></i> 2 jam lalu</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="tl-icon warning"><i class="fa-solid fa-ticket"></i></div>
+              <div class="tl-body">
+                <h4>Tiket Keluhan Dibuka</h4>
+                <p>Internet lambat di area Blok C.</p>
+                <span class="tl-time"><i class="fa-regular fa-clock"></i> Kemarin, 14:30</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="tl-icon info"><i class="fa-solid fa-file-invoice"></i></div>
+              <div class="tl-body">
+                <h4>Tagihan Baru Dibuat</h4>
+                <p>48 tagihan otomatis bulan Mei 2026.</p>
+                <span class="tl-time"><i class="fa-regular fa-clock"></i> Kemarin, 08:00</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Third Row: Table + Progress + Quick Actions -->
+      <div class="third-row">
+        <!-- Pelanggan Terbaru Table -->
+        <div class="table-card">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-users" style="color:var(--cyan);margin-right:8px;"></i>Pelanggan Terbaru</h3>
+            <a href="#" class="btn-tab active">Lihat Semua</a>
+          </div>
+          <div class="card-body p0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Layanan</th>
+                  <th>Nama</th>
+                  <th>Paket</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>LAY-001</td><td>Budi Santoso</td><td>50 Mbps</td><td><span class="badge aktif">Aktif</span></td></tr>
+                <tr><td>LAY-002</td><td>Siti Rahayu</td><td>20 Mbps</td><td><span class="badge aktif">Aktif</span></td></tr>
+                <tr><td>LAY-003</td><td>Ahmad Fauzi</td><td>30 Mbps</td><td><span class="badge isolir">Isolir</span></td></tr>
+                <tr><td>LAY-004</td><td>Dewi Lestari</td><td>10 Mbps</td><td><span class="badge pending">Menunggu</span></td></tr>
+                <tr><td>LAY-005</td><td>Rizky Firmansyah</td><td>100 Mbps</td><td><span class="badge aktif">Aktif</span></td></tr>
+                <tr><td>LAY-006</td><td>Nia Kurniawati</td><td>50 Mbps</td><td><span class="badge free">Free</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Progress Bars -->
+        <div class="chart-card">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-chart-pie" style="color:var(--secondary);margin-right:8px;"></i>Distribusi Paket</h3>
+          </div>
+          <div class="card-body">
+            <div class="progress-list">
+              <div class="progress-item">
+                <label>10 Mbps <span>320 pelanggan</span></label>
+                <div class="progress-track"><div class="progress-fill fill-danger" style="width:0%" data-width="21%"></div></div>
+              </div>
+              <div class="progress-item">
+                <label>20 Mbps <span>480 pelanggan</span></label>
+                <div class="progress-track"><div class="progress-fill fill-warning" style="width:0%" data-width="32%"></div></div>
+              </div>
+              <div class="progress-item">
+                <label>30 Mbps <span>350 pelanggan</span></label>
+                <div class="progress-track"><div class="progress-fill fill-primary" style="width:0%" data-width="23%"></div></div>
+              </div>
+              <div class="progress-item">
+                <label>50 Mbps <span>280 pelanggan</span></label>
+                <div class="progress-track"><div class="progress-fill fill-success" style="width:0%" data-width="18%"></div></div>
+              </div>
+              <div class="progress-item">
+                <label>100 Mbps <span>90 pelanggan</span></label>
+                <div class="progress-track"><div class="progress-fill fill-cyan" style="width:0%" data-width="6%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="chart-card">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-bolt" style="color:var(--warning);margin-right:8px;"></i>Aksi Cepat</h3>
+          </div>
+          <div class="card-body">
+            <div class="quick-actions">
+              <a href="#" class="qa-btn"><i class="fa-solid fa-user-plus"></i> Tambah Pelanggan</a>
+              <a href="#" class="qa-btn"><i class="fa-solid fa-file-invoice-dollar"></i> Buat Tagihan</a>
+              <a href="#" class="qa-btn"><i class="fa-solid fa-ticket"></i> Buka Tiket</a>
+              <a href="#" class="qa-btn"><i class="fa-solid fa-money-bill-wave"></i> Catat Bayar</a>
+              <a href="#" class="qa-btn"><i class="fa-solid fa-ban"></i> Isolir Masal</a>
+              <a href="#" class="qa-btn"><i class="fa-solid fa-download"></i> Export Data</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dashboard -->
+
+    <!-- ===== HALAMAN LAYANAN ===== -->
+    <div class="dashboard" id="page-layanan" style="display:none;">
+
+      <!-- Sub-tab: Paket / Kategori -->
+      <div class="page-tabs animate d1">
+        <button class="page-tab-btn active" id="tab-paket" onclick="switchLayananTab('paket')"><i class="fa-solid fa-box"></i> Paket</button>
+        <button class="page-tab-btn" id="tab-kategori" onclick="switchLayananTab('kategori')"><i class="fa-solid fa-tags"></i> Kategori</button>
+      </div>
+
+      <!-- ====== SUB: PAKET ====== -->
+      <div id="layanan-paket">
+        <div class="page-toolbar animate d2">
+          <button class="toolbar-btn btn-primary" onclick="openModal('modal-tambah-paket')"><i class="fa-solid fa-plus"></i> Tambah</button>
+          <button class="toolbar-btn btn-warning" onclick="nonAktifSelectedPaket()"><i class="fa-solid fa-ban"></i> Non Aktif</button>
+          <button class="toolbar-btn btn-success" onclick="perbaharuiPaket()"><i class="fa-solid fa-arrows-rotate"></i> Perbaharui Paket Pelanggan</button>
+        </div>
+
+        <div class="table-card animate d3">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-list" style="color:var(--primary);margin-right:8px;"></i>Data Item Layanan</h3>
+          </div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">
+                Show
+                <select id="paket-limit" onchange="renderPaketTable()">
+                  <option>10</option><option>25</option><option>50</option>
+                </select>
+                entries
+              </div>
+              <div class="dt-search">
+                Search: <input type="text" id="paket-search" oninput="renderPaketTable()" placeholder="Cari...">
+              </div>
+            </div>
+            <table class="data-table" id="tabel-paket">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="check-all-paket" onchange="toggleCheckAll('check-all-paket','paket-chk')"></th>
+                  <th>No <i class="fa-solid fa-sort"></i></th>
+                  <th>Nama Layanan <i class="fa-solid fa-sort"></i></th>
+                  <th>Harga <i class="fa-solid fa-sort"></i></th>
+                  <th>Kategori <i class="fa-solid fa-sort"></i></th>
+                  <th>Status <i class="fa-solid fa-sort"></i></th>
+                  <th>Tampil Di Register <i class="fa-solid fa-sort"></i></th>
+                  <th>Keterangan <i class="fa-solid fa-sort"></i></th>
+                  <th>Aksi <i class="fa-solid fa-sort"></i></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-paket"></tbody>
+              <tfoot>
+                <tr>
+                  <th></th><th>No</th><th>Nama Layanan</th><th>Harga</th><th>Kategori</th>
+                  <th>Status</th><th>Tampil Di Register</th><th>Keterangan</th><th>Aksi</th>
+                </tr>
+              </tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-paket"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== SUB: KATEGORI ====== -->
+      <div id="layanan-kategori" style="display:none;">
+        <div class="page-toolbar animate d2">
+          <button class="toolbar-btn btn-primary" onclick="openModal('modal-tambah-kategori')"><i class="fa-solid fa-plus"></i> Tambah</button>
+        </div>
+
+        <div class="table-card animate d3">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-tags" style="color:var(--primary);margin-right:8px;"></i>Data Kategori Layanan</h3>
+          </div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">
+                Show
+                <select id="kat-limit" onchange="renderKategoriTable()">
+                  <option>10</option><option>25</option><option>50</option>
+                </select>
+                entries
+              </div>
+              <div class="dt-search">
+                Search: <input type="text" id="kat-search" oninput="renderKategoriTable()" placeholder="Cari...">
+              </div>
+            </div>
+            <table class="data-table" id="tabel-kategori">
+              <thead>
+                <tr>
+                  <th>No <i class="fa-solid fa-sort"></i></th>
+                  <th>Nama Kategori <i class="fa-solid fa-sort"></i></th>
+                  <th>Keterangan <i class="fa-solid fa-sort"></i></th>
+                  <th>Aksi <i class="fa-solid fa-sort"></i></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-kategori"></tbody>
+              <tfoot>
+                <tr><th>No</th><th>Nama Kategori</th><th>Keterangan</th><th>Aksi</th></tr>
+              </tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-kategori"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-layanan -->
+
+    <!-- ===== HALAMAN PELANGGAN ===== -->
+    <div class="dashboard" id="page-pelanggan" style="display:none;">
+
+      <!-- Page Header -->
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-users"></i> Data Pelanggan</h2>
+          <p class="page-subtitle" id="pelanggan-subtitle">Menampilkan semua pelanggan</p>
+        </div>
+        <div class="page-header-stats">
+          <span class="hdr-badge green"><i class="fa-solid fa-circle-check"></i> Aktif: <strong id="hdr-aktif">0</strong></span>
+          <span class="hdr-badge red"><i class="fa-solid fa-ban"></i> Isolir: <strong id="hdr-isolir">0</strong></span>
+          <span class="hdr-badge orange"><i class="fa-solid fa-clock"></i> Menunggu: <strong id="hdr-menunggu">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="page-toolbar animate d2">
+        <button class="toolbar-btn btn-primary" onclick="openModal('modal-tambah-pelanggan')">
+          <i class="fa-solid fa-user-plus"></i> Tambah Pelanggan
+        </button>
+        <button class="toolbar-btn btn-warning" onclick="isolirMasal()">
+          <i class="fa-solid fa-ban"></i> Isolir Masal
+        </button>
+        <button class="toolbar-btn btn-success" onclick="exportData()">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+        <button class="toolbar-btn" style="background:var(--card-bg);border:1px solid var(--border-color);color:var(--text-secondary);" onclick="kirimWhatsapp()">
+          <i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Kirim WA
+        </button>
+      </div>
+
+      <!-- Filter Tabs Status -->
+      <div class="status-filter-tabs animate d2">
+        <button class="status-tab all active"  id="stab-semua"    onclick="switchPelangganTab('semua')">
+          <i class="fa-solid fa-list"></i> Semua
+          <span class="stab-count" id="cnt-semua">0</span>
+        </button>
+        <button class="status-tab aktif"       id="stab-aktif"    onclick="switchPelangganTab('aktif')">
+          <i class="fa-solid fa-circle-check"></i> Aktif
+          <span class="stab-count" id="cnt-aktif">0</span>
+        </button>
+        <button class="status-tab non-aktif"   id="stab-non-aktif" onclick="switchPelangganTab('non-aktif')">
+          <i class="fa-solid fa-circle-xmark"></i> Non-Aktif
+          <span class="stab-count" id="cnt-non-aktif">0</span>
+        </button>
+        <button class="status-tab menunggu"    id="stab-menunggu" onclick="switchPelangganTab('menunggu')">
+          <i class="fa-solid fa-clock"></i> Menunggu
+          <span class="stab-count" id="cnt-menunggu">0</span>
+        </button>
+        <button class="status-tab free"        id="stab-free"     onclick="switchPelangganTab('free')">
+          <i class="fa-solid fa-gift"></i> Free
+          <span class="stab-count" id="cnt-free">0</span>
+        </button>
+        <button class="status-tab isolir"      id="stab-isolir"   onclick="switchPelangganTab('isolir')">
+          <i class="fa-solid fa-ban"></i> Isolir
+          <span class="stab-count" id="cnt-isolir">0</span>
+        </button>
+      </div>
+
+      <!-- Table Card -->
+      <div class="table-card animate d3">
+        <div class="card-top">
+          <h3 id="pelanggan-table-title"><i class="fa-solid fa-users" style="color:var(--primary);margin-right:8px;"></i>Semua Pelanggan</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="pelanggan-search" class="dt-search-inline" placeholder="🔍 Cari nama / no layanan..." oninput="renderPelangganTable()">
+          </div>
+        </div>
+        <div class="card-body p0">
+          <div class="dt-controls">
+            <div class="dt-show">
+              Show
+              <select id="pelanggan-limit" onchange="renderPelangganTable()">
+                <option>10</option><option>25</option><option>50</option>
+              </select>
+              entries
+            </div>
+            <div class="dt-search">
+              Search: <input type="text" id="pelanggan-search2" oninput="renderPelangganTable()" placeholder="Cari...">
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="check-all-pel" onchange="toggleCheckAll('check-all-pel','pel-chk')"></th>
+                <th>No</th>
+                <th>No. Layanan</th>
+                <th>Nama</th>
+                <th>No. HP</th>
+                <th>Paket</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Jatuh Tempo</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pelanggan"></tbody>
+            <tfoot>
+              <tr>
+                <th></th><th>No</th><th>No. Layanan</th><th>Nama</th>
+                <th>No. HP</th><th>Paket</th><th>Harga</th>
+                <th>Status</th><th>Jatuh Tempo</th><th>Aksi</th>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="dt-footer" id="dt-footer-pelanggan"></div>
+        </div>
+      </div>
+
+    </div><!-- /page-pelanggan -->
+
+    <!-- ===== HALAMAN TAGIHAN ===== -->
+    <div class="dashboard" id="page-tagihan" style="display:none;">
+
+      <!-- Page Header -->
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-file-invoice-dollar"></i> Tagihan</h2>
+          <p class="page-subtitle" id="tagihan-subtitle">Menampilkan semua tagihan</p>
+        </div>
+        <div class="page-header-stats">
+          <span class="hdr-badge red"><i class="fa-solid fa-circle-exclamation"></i> Belum Bayar: <strong id="hdr-belum">0</strong></span>
+          <span class="hdr-badge green"><i class="fa-solid fa-circle-check"></i> Sudah Bayar: <strong id="hdr-lunas">0</strong></span>
+          <span class="hdr-badge orange"><i class="fa-solid fa-triangle-exclamation"></i> Tunggakan: <strong id="hdr-tunggak">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="page-toolbar animate d2">
+        <button class="toolbar-btn btn-primary" onclick="openModal('modal-tambah-tagihan')">
+          <i class="fa-solid fa-plus"></i> Buat Tagihan
+        </button>
+        <button class="toolbar-btn btn-success" onclick="generateTagihanMasal()">
+          <i class="fa-solid fa-bolt"></i> Generate Masal
+        </button>
+        <button class="toolbar-btn btn-warning" onclick="exportTagihan()">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+        <button class="toolbar-btn" style="background:var(--card-bg);border:1px solid var(--border-color);color:var(--text-secondary);" onclick="cetakTagihan()">
+          <i class="fa-solid fa-print" style="color:var(--primary)"></i> Cetak
+        </button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="status-filter-tabs animate d2">
+        <button class="status-tab all active" id="ttab-semua" onclick="switchTagihanTab('semua')">
+          <i class="fa-solid fa-list"></i> Semua <span class="stab-count" id="tcnt-semua">0</span>
+        </button>
+        <button class="status-tab isolir" id="ttab-belum-bayar" onclick="switchTagihanTab('belum-bayar')">
+          <i class="fa-solid fa-circle-exclamation"></i> Belum Bayar <span class="stab-count" id="tcnt-belum-bayar">0</span>
+        </button>
+        <button class="status-tab aktif" id="ttab-sudah-bayar" onclick="switchTagihanTab('sudah-bayar')">
+          <i class="fa-solid fa-circle-check"></i> Sudah Bayar <span class="stab-count" id="tcnt-sudah-bayar">0</span>
+        </button>
+        <button class="status-tab menunggu" id="ttab-jatuh-tempo" onclick="switchTagihanTab('jatuh-tempo')">
+          <i class="fa-solid fa-calendar-xmark"></i> Jatuh Tempo <span class="stab-count" id="tcnt-jatuh-tempo">0</span>
+        </button>
+        <button class="status-tab free" id="ttab-bulan-ini" onclick="switchTagihanTab('bulan-ini')">
+          <i class="fa-solid fa-calendar-days"></i> Bulan Ini <span class="stab-count" id="tcnt-bulan-ini">0</span>
+        </button>
+        <button class="status-tab non-aktif" id="ttab-tunggakan" onclick="switchTagihanTab('tunggakan')">
+          <i class="fa-solid fa-triangle-exclamation"></i> Tunggakan <span class="stab-count" id="tcnt-tunggakan">0</span>
+        </button>
+        <button class="status-tab aktif" id="ttab-konfirmasi" onclick="switchTagihanTab('konfirmasi')" style="background:var(--card-bg);color:var(--success);">
+          <i class="fa-solid fa-check-double"></i> Konfirmasi <span class="stab-count" id="tcnt-konfirmasi">0</span>
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card animate d3">
+        <div class="card-top">
+          <h3 id="tagihan-table-title"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--primary);margin-right:8px;"></i>Semua Tagihan</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="tagihan-search" class="dt-search-inline" placeholder="🔍 Cari no tagihan / nama..." oninput="renderTagihanTable()">
+          </div>
+        </div>
+        <div class="card-body p0">
+          <div class="dt-controls">
+            <div class="dt-show">
+              Show
+              <select id="tagihan-limit" onchange="renderTagihanTable()">
+                <option>10</option><option>25</option><option>50</option>
+              </select>
+              entries
+            </div>
+            <div class="dt-search">
+              Search: <input type="text" id="tagihan-search2" oninput="renderTagihanTable()" placeholder="Cari...">
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="check-all-tag" onchange="toggleCheckAll('check-all-tag','tag-chk')"></th>
+                <th>No</th>
+                <th>No. Tagihan</th>
+                <th>Nama Pelanggan</th>
+                <th>Paket</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Jatuh Tempo</th>
+                <th>Tgl Bayar</th>
+                <th>Metode</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-tagihan"></tbody>
+            <tfoot>
+              <tr>
+                <th></th><th>No</th><th>No. Tagihan</th><th>Nama Pelanggan</th>
+                <th>Paket</th><th>Total</th><th>Status</th>
+                <th>Jatuh Tempo</th><th>Tgl Bayar</th><th>Metode</th><th>Aksi</th>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="dt-footer" id="dt-footer-tagihan"></div>
+        </div>
+      </div>
+
+    </div><!-- /page-tagihan -->
+
+    <!-- ===== HALAMAN WEBSITE ===== -->
+    <div class="dashboard" id="page-website" style="display:none;">
+
+      <!-- Page Header -->
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-globe"></i> Manajemen Website</h2>
+          <p class="page-subtitle" id="website-subtitle">Kelola konten website publik</p>
+        </div>
+        <a href="#" class="toolbar-btn btn-primary" target="_blank" style="text-decoration:none;margin-top:auto;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Website
+        </a>
+      </div>
+
+      <!-- Sub Tabs -->
+      <div class="page-tabs animate d2">
+        <button class="page-tab-btn active" id="wtab-slideshow" onclick="switchWebsiteTab('slideshow')">
+          <i class="fa-solid fa-images"></i> Slide Show
+        </button>
+        <button class="page-tab-btn" id="wtab-produk" onclick="switchWebsiteTab('produk')">
+          <i class="fa-solid fa-boxes-stacked"></i> Produk / Jasa
+        </button>
+      </div>
+
+      <!-- ===== SUB: SLIDE SHOW ===== -->
+      <div id="website-slideshow">
+        <div class="page-toolbar animate d3">
+          <button class="toolbar-btn btn-primary" onclick="openModal('modal-tambah-slide')">
+            <i class="fa-solid fa-plus"></i> Tambah Slide
+          </button>
+        </div>
+
+        <div class="slide-grid animate d4" id="slide-grid-container">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+
+      <!-- ===== SUB: PRODUK / JASA ===== -->
+      <div id="website-produk" style="display:none;">
+        <div class="page-toolbar animate d3">
+          <button class="toolbar-btn btn-primary" onclick="openModal('modal-tambah-produk')">
+            <i class="fa-solid fa-plus"></i> Tambah Produk
+          </button>
+        </div>
+
+        <div class="table-card animate d4">
+          <div class="card-top">
+            <h3><i class="fa-solid fa-boxes-stacked" style="color:var(--secondary);margin-right:8px;"></i>Data Produk / Jasa</h3>
+            <input type="text" class="dt-search-inline" id="produk-search" placeholder="🔍 Cari produk..." oninput="renderProdukTable()">
+          </div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">Show
+                <select id="produk-limit" onchange="renderProdukTable()">
+                  <option>10</option><option>25</option><option>50</option>
+                </select> entries
+              </div>
+              <div class="dt-search">Search: <input type="text" id="produk-search2" oninput="renderProdukTable()" placeholder="Cari..."></div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Gambar</th>
+                  <th>Nama Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Tampil Di Web</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-produk"></tbody>
+              <tfoot>
+                <tr><th>No</th><th>Gambar</th><th>Nama Produk</th><th>Kategori</th><th>Harga</th><th>Tampil Di Web</th><th>Status</th><th>Aksi</th></tr>
+              </tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-produk"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-website -->
+
+    <!-- ===== HALAMAN KEUANGAN ===== -->
+    <div class="dashboard" id="page-keuangan" style="display:none;">
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-sack-dollar"></i> Keuangan</h2>
+          <p class="page-subtitle" id="keuangan-subtitle">Pemasukan & Pengeluaran</p>
+        </div>
+        <div class="page-header-stats">
+          <span class="hdr-badge green"><i class="fa-solid fa-circle-arrow-down"></i> Pemasukan: <strong id="hdr-masuk">Rp 0</strong></span>
+          <span class="hdr-badge red"><i class="fa-solid fa-circle-arrow-up"></i> Pengeluaran: <strong id="hdr-keluar">Rp 0</strong></span>
+        </div>
+      </div>
+      <div class="page-tabs animate d2">
+        <button class="page-tab-btn active" id="ktab-pemasukan"  onclick="switchKeuanganTab('pemasukan')"><i class="fa-solid fa-circle-arrow-down"></i> Pemasukan</button>
+        <button class="page-tab-btn"        id="ktab-pengeluaran" onclick="switchKeuanganTab('pengeluaran')"><i class="fa-solid fa-circle-arrow-up"></i> Pengeluaran</button>
+        <button class="page-tab-btn"        id="ktab-laporan"    onclick="switchKeuanganTab('laporan')"><i class="fa-solid fa-chart-pie"></i> Laporan Keuangan</button>
+      </div>
+      <div id="keu-pemasukan">
+        <div class="page-toolbar animate d3">
+          <button class="toolbar-btn btn-primary" onclick="showToast('Tambah pemasukan','info')"><i class="fa-solid fa-plus"></i> Tambah</button>
+          <button class="toolbar-btn btn-success" onclick="showToast('Export data','info')"><i class="fa-solid fa-download"></i> Export</button>
+        </div>
+        <div class="table-card animate d4">
+          <div class="card-top"><h3><i class="fa-solid fa-circle-arrow-down" style="color:var(--success);margin-right:8px;"></i>Data Pemasukan</h3></div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">Show <select id="masuk-limit" onchange="renderKeuanganTable('masuk')"><option>10</option><option>25</option></select> entries</div>
+              <div class="dt-search">Search: <input type="text" id="masuk-search" oninput="renderKeuanganTable('masuk')" placeholder="Cari..."></div>
+            </div>
+            <table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+              <tbody id="tbody-masuk"></tbody>
+              <tfoot><tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-masuk"></div>
+          </div>
+        </div>
+      </div>
+      <div id="keu-pengeluaran" style="display:none;">
+        <div class="page-toolbar animate d3">
+          <button class="toolbar-btn btn-primary" onclick="showToast('Tambah pengeluaran','info')"><i class="fa-solid fa-plus"></i> Tambah</button>
+        </div>
+        <div class="table-card animate d4">
+          <div class="card-top"><h3><i class="fa-solid fa-circle-arrow-up" style="color:var(--danger);margin-right:8px;"></i>Data Pengeluaran</h3></div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">Show <select id="keluar-limit" onchange="renderKeuanganTable('keluar')"><option>10</option><option>25</option></select> entries</div>
+              <div class="dt-search">Search: <input type="text" id="keluar-search" oninput="renderKeuanganTable('keluar')" placeholder="Cari..."></div>
+            </div>
+            <table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+              <tbody id="tbody-keluar"></tbody>
+              <tfoot><tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th><th>Aksi</th></tr></tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-keluar"></div>
+          </div>
+        </div>
+      </div>
+      <div id="keu-laporan" style="display:none;">
+        <div class="laporan-grid animate d3">
+          <div class="laporan-stat-card income"><div class="ls-icon"><i class="fa-solid fa-circle-arrow-down"></i></div><div class="ls-info"><span>Total Pemasukan</span><h3>Rp 12.450.000</h3></div></div>
+          <div class="laporan-stat-card expense"><div class="ls-icon"><i class="fa-solid fa-circle-arrow-up"></i></div><div class="ls-info"><span>Total Pengeluaran</span><h3>Rp 3.200.000</h3></div></div>
+          <div class="laporan-stat-card profit"><div class="ls-icon"><i class="fa-solid fa-chart-line"></i></div><div class="ls-info"><span>Keuntungan Bersih</span><h3>Rp 9.250.000</h3></div></div>
+        </div>
+        <div class="table-card animate d4" style="margin-top:0;">
+          <div class="card-top"><h3><i class="fa-solid fa-chart-pie" style="color:var(--primary);margin-right:8px;"></i>Laporan Keuangan Bulan Ini</h3></div>
+          <div class="card-body" style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">
+            <i class="fa-solid fa-chart-bar" style="font-size:48px;margin-bottom:12px;display:block;color:var(--primary);opacity:0.3;"></i>
+            Grafik laporan akan tersedia setelah koneksi ke database aktif.
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-keuangan -->
+
+    <!-- ===== HALAMAN MASTER ===== -->
+    <div class="dashboard" id="page-master" style="display:none;">
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-cube"></i> Data Master</h2>
+          <p class="page-subtitle" id="master-subtitle">Kelola data ODC dan ODP</p>
+        </div>
+      </div>
+      <div class="page-tabs animate d2">
+        <button class="page-tab-btn active" id="mtab-odc" onclick="switchMasterTab('odc')"><i class="fa-solid fa-tower-broadcast"></i> ODC</button>
+        <button class="page-tab-btn"        id="mtab-odp" onclick="switchMasterTab('odp')"><i class="fa-solid fa-map-pin"></i> ODP</button>
+      </div>
+      <div id="master-odc">
+        <div class="page-toolbar animate d3">
+          <button class="toolbar-btn btn-primary" onclick="showToast('Tambah ODC','info')"><i class="fa-solid fa-plus"></i> Tambah ODC</button>
+        </div>
+        <div class="table-card animate d4">
+          <div class="card-top"><h3><i class="fa-solid fa-tower-broadcast" style="color:#4cc9f0;margin-right:8px;"></i>Data ODC</h3></div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">Show <select id="odc-limit"><option>10</option><option>25</option></select> entries</div>
+              <div class="dt-search">Search: <input type="text" id="odc-search" placeholder="Cari..."></div>
+            </div>
+            <table class="data-table"><thead><tr><th>No</th><th>Nama ODC</th><th>Lokasi</th><th>Kapasitas</th><th>Terpakai</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="tbody-odc"></tbody>
+              <tfoot><tr><th>No</th><th>Nama ODC</th><th>Lokasi</th><th>Kapasitas</th><th>Terpakai</th><th>Status</th><th>Aksi</th></tr></tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-odc"></div>
+          </div>
+        </div>
+      </div>
+      <div id="master-odp" style="display:none;">
+        <div class="page-toolbar animate d3">
+          <button class="toolbar-btn btn-primary" onclick="showToast('Tambah ODP','info')"><i class="fa-solid fa-plus"></i> Tambah ODP</button>
+        </div>
+        <div class="table-card animate d4">
+          <div class="card-top"><h3><i class="fa-solid fa-map-pin" style="color:#7209b7;margin-right:8px;"></i>Data ODP</h3></div>
+          <div class="card-body p0">
+            <div class="dt-controls">
+              <div class="dt-show">Show <select id="odp-limit"><option>10</option><option>25</option></select> entries</div>
+              <div class="dt-search">Search: <input type="text" id="odp-search" placeholder="Cari..."></div>
+            </div>
+            <table class="data-table"><thead><tr><th>No</th><th>Nama ODP</th><th>ODC Induk</th><th>Lokasi</th><th>Port Total</th><th>Port Terisi</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="tbody-odp"></tbody>
+              <tfoot><tr><th>No</th><th>Nama ODP</th><th>ODC Induk</th><th>Lokasi</th><th>Port Total</th><th>Port Terisi</th><th>Status</th><th>Aksi</th></tr></tfoot>
+            </table>
+            <div class="dt-footer" id="dt-footer-odp"></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-master -->
+
+    <!-- ===== HALAMAN ROUTER ===== -->
+    <div class="dashboard" id="page-router" style="display:none;">
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-network-wired"></i> Manajemen Router</h2>
+          <p class="page-subtitle" id="router-subtitle">Kelola perangkat router MikroTik</p>
+        </div>
+        <div class="page-header-stats">
+          <span class="hdr-badge green"><i class="fa-solid fa-circle"></i> Online: <strong>3</strong></span>
+          <span class="hdr-badge red"><i class="fa-solid fa-circle"></i> Offline: <strong>0</strong></span>
+        </div>
+      </div>
+      <div class="page-tabs animate d2">
+        <button class="page-tab-btn active" id="rtab-routers"    onclick="switchRouterTab('routers')"><i class="fa-solid fa-server"></i> Routers</button>
+        <button class="page-tab-btn"        id="rtab-customer"   onclick="switchRouterTab('customer')"><i class="fa-solid fa-user-gear"></i> Customer</button>
+        <button class="page-tab-btn"        id="rtab-pemakaian"  onclick="switchRouterTab('pemakaian')"><i class="fa-solid fa-chart-line"></i> Pemakaian Internet</button>
+        <button class="page-tab-btn"        id="rtab-shedule"    onclick="switchRouterTab('shedule')"><i class="fa-solid fa-calendar-check"></i> Shedule</button>
+        <button class="page-tab-btn"        id="rtab-monitoring" onclick="switchRouterTab('monitoring')"><i class="fa-solid fa-display"></i> Monitoring</button>
+      </div>
+      <div id="router-content" class="table-card animate d3">
+        <div class="card-top">
+          <h3 id="router-table-title"><i class="fa-solid fa-server" style="color:var(--primary);margin-right:8px;"></i>Daftar Router</h3>
+        </div>
+        <div class="card-body p0">
+          <div class="dt-controls">
+            <div class="dt-show">Show <select id="router-limit"><option>10</option><option>25</option></select> entries</div>
+            <div class="dt-search">Search: <input type="text" id="router-search" placeholder="Cari..."></div>
+          </div>
+          <table class="data-table" id="tabel-router">
+            <thead><tr><th>No</th><th>Nama Router</th><th>IP Address</th><th>Username</th><th>Port</th><th>Status</th><th>Last Seen</th><th>Aksi</th></tr></thead>
+            <tbody id="tbody-router"></tbody>
+            <tfoot><tr><th>No</th><th>Nama Router</th><th>IP Address</th><th>Username</th><th>Port</th><th>Status</th><th>Last Seen</th><th>Aksi</th></tr></tfoot>
+          </table>
+          <div class="dt-footer" id="dt-footer-router"></div>
+        </div>
+      </div>
+    </div><!-- /page-router -->
+
+    <!-- ===== HALAMAN PENGATURAN ===== -->
+    <div class="dashboard" id="page-pengaturan" style="display:none;">
+      <div class="page-header animate d1">
+        <div>
+          <h2 class="page-title"><i class="fa-solid fa-gear"></i> Pengaturan Sistem</h2>
+          <p class="page-subtitle" id="pengaturan-subtitle">Konfigurasi aplikasi billing</p>
+        </div>
+      </div>
+      <div class="page-tabs animate d2" style="flex-wrap:wrap;">
+        <button class="page-tab-btn active" id="ptab-perusahaan" onclick="switchPengaturanTab('perusahaan')"><i class="fa-solid fa-building"></i> Perusahaan</button>
+        <button class="page-tab-btn"        id="ptab-tentang"    onclick="switchPengaturanTab('tentang')"><i class="fa-solid fa-circle-info"></i> Tentang</button>
+        <button class="page-tab-btn"        id="ptab-rekening"   onclick="switchPengaturanTab('rekening')"><i class="fa-solid fa-building-columns"></i> Rekening Bank</button>
+        <button class="page-tab-btn"        id="ptab-syarat"     onclick="switchPengaturanTab('syarat')"><i class="fa-solid fa-file-contract"></i> Syarat & Ketentuan</button>
+        <button class="page-tab-btn"        id="ptab-privasi"    onclick="switchPengaturanTab('privasi')"><i class="fa-solid fa-shield-halved"></i> Kebijakan Privasi</button>
+        <button class="page-tab-btn"        id="ptab-logs"       onclick="switchPengaturanTab('logs')"><i class="fa-solid fa-scroll"></i> Logs</button>
+        <button class="page-tab-btn"        id="ptab-backup"     onclick="switchPengaturanTab('backup')"><i class="fa-solid fa-database"></i> Backup</button>
+        <button class="page-tab-btn"        id="ptab-lainnya"    onclick="switchPengaturanTab('lainnya')"><i class="fa-solid fa-ellipsis"></i> Lainnya</button>
+      </div>
+      <div id="pengaturan-content" class="animate d3"></div>
+    </div><!-- /page-pengaturan -->
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span>&copy; 2026 PT. Gayuh Media Informatika — All Rights Reserved</span>
+      <span>v2.5.1</span>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Mobile Overlay -->
+<div class="overlay" id="overlay" onclick="closeMobileSidebar()"></div>
+
+<!-- ===== MODAL TAMBAH PAKET ===== -->
+<div class="modal-overlay" id="modal-tambah-paket" onclick="closeModalOutside(event,'modal-tambah-paket')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-box"></i> Tambah Paket Layanan</h3>
+      <button class="modal-close" onclick="closeModal('modal-tambah-paket')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nama Layanan <span class="required">*</span></label>
+        <input type="text" id="f-paket-nama" class="form-control" placeholder="Contoh: LITE 10MB">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Harga <span class="required">*</span></label>
+          <input type="number" id="f-paket-harga" class="form-control" placeholder="100000">
+        </div>
+        <div class="form-group">
+          <label>Kategori <span class="required">*</span></label>
+          <select id="f-paket-kategori" class="form-control">
+            <option value="">-- Pilih Kategori --</option>
+            <option>LITE</option><option>GAMERS</option><option>Registrasi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="f-paket-status" class="form-control">
+            <option value="aktif">Aktif</option>
+            <option value="non_aktif">Non Aktif</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tampil Di Register</label>
+          <select id="f-paket-register" class="form-control">
+            <option value="yes">Yes</option><option value="no">No</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Keterangan</label>
+        <textarea id="f-paket-ket" class="form-control" rows="2" placeholder="Opsional..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="toolbar-btn btn-secondary" onclick="closeModal('modal-tambah-paket')">Batal</button>
+      <button class="toolbar-btn btn-primary" onclick="savePaket()"><i class="fa-solid fa-save"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL TAMBAH KATEGORI ===== -->
+<div class="modal-overlay" id="modal-tambah-kategori" onclick="closeModalOutside(event,'modal-tambah-kategori')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-tags"></i> Tambah Kategori</h3>
+      <button class="modal-close" onclick="closeModal('modal-tambah-kategori')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nama Kategori <span class="required">*</span></label>
+        <input type="text" id="f-kat-nama" class="form-control" placeholder="Contoh: LITE">
+      </div>
+      <div class="form-group">
+        <label>Keterangan</label>
+        <textarea id="f-kat-ket" class="form-control" rows="3" placeholder="Contoh: PAKET 100K, 120K, 150K (router pos1)"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="toolbar-btn btn-secondary" onclick="closeModal('modal-tambah-kategori')">Batal</button>
+      <button class="toolbar-btn btn-primary" onclick="saveKategori()"><i class="fa-solid fa-save"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL KONFIRMASI HAPUS ===== -->
+<div class="modal-overlay" id="modal-confirm-hapus" onclick="closeModalOutside(event,'modal-confirm-hapus')">
+  <div class="modal-box modal-sm">
+    <div class="modal-header danger-header">
+      <h3><i class="fa-solid fa-trash"></i> Konfirmasi Hapus</h3>
+      <button class="modal-close" onclick="closeModal('modal-confirm-hapus')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:28px 20px;">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:var(--danger);margin-bottom:14px;display:block;"></i>
+      <p id="confirm-hapus-text" style="font-size:14px;color:var(--text-secondary);">Yakin ingin menghapus data ini?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="toolbar-btn btn-secondary" onclick="closeModal('modal-confirm-hapus')">Batal</button>
+      <button class="toolbar-btn btn-danger" id="confirm-hapus-btn"><i class="fa-solid fa-trash"></i> Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL TAMBAH SLIDE ===== -->
+<div class="modal-overlay" id="modal-tambah-slide" onclick="closeModalOutside(event,'modal-tambah-slide')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-images"></i> Tambah Slide</h3>
+      <button class="modal-close" onclick="closeModal('modal-tambah-slide')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Judul Slide <span class="required">*</span></label>
+        <input type="text" id="f-slide-judul" class="form-control" placeholder="Contoh: Promo Ramadhan 2026">
+      </div>
+      <div class="form-group">
+        <label>Sub Judul</label>
+        <input type="text" id="f-slide-sub" class="form-control" placeholder="Contoh: Internet murah mulai 100K">
+      </div>
+      <div class="form-group">
+        <label>URL Gambar <span class="required">*</span></label>
+        <input type="url" id="f-slide-img" class="form-control" placeholder="https://..." oninput="previewSlideImg()">
+        <div id="slide-img-preview" style="margin-top:10px;display:none;">
+          <img id="slide-preview-el" src="" alt="Preview" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid var(--border-color);">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Urutan</label>
+          <input type="number" id="f-slide-urutan" class="form-control" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="f-slide-status" class="form-control">
+            <option value="aktif">Aktif</option>
+            <option value="non_aktif">Non Aktif</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="toolbar-btn btn-secondary" onclick="closeModal('modal-tambah-slide')">Batal</button>
+      <button class="toolbar-btn btn-primary" onclick="saveSlide()"><i class="fa-solid fa-save"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL TAMBAH PRODUK ===== -->
+<div class="modal-overlay" id="modal-tambah-produk" onclick="closeModalOutside(event,'modal-tambah-produk')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-boxes-stacked"></i> Tambah Produk / Jasa</h3>
+      <button class="modal-close" onclick="closeModal('modal-tambah-produk')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nama Produk <span class="required">*</span></label>
+        <input type="text" id="f-produk-nama" class="form-control" placeholder="Contoh: Paket Internet 10 Mbps">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="f-produk-kat" class="form-control">
+            <option>Internet Rumah</option>
+            <option>Internet Bisnis</option>
+            <option>Tambahan</option>
+            <option>Jasa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Harga <span class="required">*</span></label>
+          <input type="number" id="f-produk-harga" class="form-control" placeholder="150000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea id="f-produk-desk" class="form-control" rows="2" placeholder="Keterangan singkat..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tampil Di Web</label>
+          <select id="f-produk-tampil" class="form-control">
+            <option value="yes">Ya</option><option value="no">Tidak</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="f-produk-status" class="form-control">
+            <option value="aktif">Aktif</option><option value="non_aktif">Non Aktif</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="toolbar-btn btn-secondary" onclick="closeModal('modal-tambah-produk')">Batal</button>
+      <button class="toolbar-btn btn-primary" onclick="saveProduk()"><i class="fa-solid fa-save"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
